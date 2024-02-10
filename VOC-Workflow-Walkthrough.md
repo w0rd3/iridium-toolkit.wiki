@@ -2,14 +2,14 @@ Welcome to the w0rd3 iridium-toolkit wiki!
 
 This fork was created from the original project by Chaos Computer Club München (https://github.com/muccc) in order to streamline collection, processing, and analysis of iridium traffic, using slightly modified versions of the MUCCC toolkit.
 
-## Workflow assumes the following:
+## Workflow Assumptions
 
 * All commands are run from iridium-toolkit/ directory
 * Working directory is located in iridium-toolkit/data/ (add this to your .gitignore to avoid overwriting your data during syncs)
 * Collection and Analysis is organized by date
 * Prereqs (including configuring device conf files) have already been met
 
-## Workflow How-To
+## How-To
 
 First run of the day start with this to establish your directories:
 
