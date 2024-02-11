@@ -17,7 +17,7 @@ First run of the day start with this to establish your directories:
 
 Run iridium-extractor:
 
-`iridium-extractor -D 4 ./hackrf-10msps.conf > data/$( date '+F')/output.bits`
+`iridium-extractor -D 4 ./hackrf-10msps.conf > data/$( date '+%F')/output.bits`
 
 Meanwhile in another terminal, monitor output:
 
@@ -25,9 +25,9 @@ Meanwhile in another terminal, monitor output:
 
 When you are ready to parse and analyse the data, run voc-cluster.py from a third terminal (allowing collection to continue). Arguments are [input file] [path to output directory].
 
-`./voc-cluster.py data/$( date '+F')/output.parsed data/$( date '+F')`
+`./voc-cluster.py data/$( date '+%F')/output.parsed data/$( date '+%F')`
 
 Split your terminal again and add the audio files to a vlc playlist (which will begin autoplaying):
 
-`vlc data/$( date '+F')/*.wav`
+`vlc data/$( date '+%F')/*.wav`
 
