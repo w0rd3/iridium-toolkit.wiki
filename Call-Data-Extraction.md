@@ -51,11 +51,17 @@ your output will look something like:
 
 ***
 
-### Following cheats courtesy of Rob VK8FOES 
-(http://www.youtube.com/@RobVK8FOES)
+### tshark cheats*  
 
-Phone Number Extraction
-`tshark -r /path/to/pcap.pcap -Y gsmtap -T fields \-e gsm_a.dtap.clg_party_bcd_num | grep -v -e '^$'`
+Run these on the output of reassembler.py with -m lap option.
 
-SMS Extraction
-`tshark -r /path/to/pcap.pcap -Y gsm_sms -T fields \-e gsm_sms.sms_text`
+#### Phone Number Extraction 
+`tshark -r path/to/pcap.pcap -Y gsmtap -T fields \-e frame.time_epoch -e gsm_a.dtap.clg_party_bcd_num -e gsm_a.dtap.cld_party_bcd_num | awk '$2 $3 ~ /./'`  
+
+
+
+#### SMS Extraction  
+
+`tshark -r path/to/pcap.pcap -Y gsm_sms -T fields \-e frame.time_epoch -e gsm_sms.tp-oa -e gsm_a.dtap.cld_party_bcd_num -e gsm_sms.sms_text | awk '$3 ~/./'`
+
+*Rob VK8FOES (http://www.youtube.com/@RobVK8FOES) posted the tshark commands on his channel that became the basis for these cheats.
